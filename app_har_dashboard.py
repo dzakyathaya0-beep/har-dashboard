@@ -30,27 +30,17 @@ IKON = {"LAYING": "🛌", "SITTING": "🪑", "STANDING": "🧍", "WALKING": "�
         "WALKING_UPSTAIRS": "🔼", "WALKING_DOWNSTAIRS": "🔽"}
 PRIMER = "#4F46E5"
 
-# Pilih warna latar: "Langit", "Mint", "Krem", atau "Lavender"
-TEMA_AKTIF = "Langit"
-TEMA = {
-    "Langit":   dict(bg="#F0F9FF", sb1="#E0F2FE", sb2="#BAE6FD", garis="#BAE6FD"),
-    "Mint":     dict(bg="#ECFDF5", sb1="#D1FAE5", sb2="#A7F3D0", garis="#A7F3D0"),
-    "Krem":     dict(bg="#FFFBEB", sb1="#FEF3C7", sb2="#FDE68A", garis="#FDE68A"),
-    "Lavender": dict(bg="#F6F8FC", sb1="#EEF2FF", sb2="#E0E7FF", garis="#DDE3F5"),
-}[TEMA_AKTIF]
-
 # ---------------------------------------------------------------- STYLE
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 html, body, [class*="css"], .stMarkdown, button, input {font-family: 'Inter', sans-serif !important;}
-.stApp {background: __BG__; color: #1E293B;}
+.stApp {background: #F6F8FC;}
 .block-container {padding-top: 2rem; padding-bottom: 3rem; max-width: 1200px;}
 footer, #MainMenu {visibility: hidden;}
 
-[data-testid="stSidebar"] {background: linear-gradient(180deg, __SB1__ 0%, __SB2__ 100%);
-    border-right: 1px solid __GARIS__;}
-[data-testid="stSidebar"] * {color: #1E1B4B;}
+[data-testid="stSidebar"] {background: linear-gradient(180deg, #EEF2FF 0%, #E0E7FF 100%);
+    border-right: 1px solid #DDE3F5;}
 [data-testid="stSidebarNav"] a {border-radius: 10px; margin: 2px 0; padding: 6px 10px;}
 [data-testid="stSidebarNav"] a[aria-current="page"] {background: #fff;
     box-shadow: 0 2px 8px rgba(79,70,229,.15); font-weight: 600;}
@@ -95,8 +85,7 @@ footer, #MainMenu {visibility: hidden;}
 [data-testid="stDataFrame"] {border-radius: 14px; overflow: hidden; border:1px solid #E8ECF4;}
 [data-testid="stForm"] {background:#fff; border-radius:18px; border:1px solid #E8ECF4; padding:20px;}
 </style>
-""".replace("__BG__", TEMA["bg"]).replace("__SB1__", TEMA["sb1"])
-   .replace("__SB2__", TEMA["sb2"]).replace("__GARIS__", TEMA["garis"]), unsafe_allow_html=True)
+""", unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------- HELPER UI
@@ -528,9 +517,6 @@ pg = st.navigation({
         st.Page(kesimpulan, title="Kesimpulan & Saran", icon=":material/check_circle:"),
     ],
 })
-st.sidebar.divider()
-st.sidebar.caption("Tugas Machine Learning - Kelompok [Nomor]\n\nTeknik Informatika, [Nama Universitas]")
-pg.run()
 st.sidebar.divider()
 st.sidebar.caption("Tugas Machine Learning - Kelompok [Nomor]\n\nTeknik Informatika, [Nama Universitas]")
 pg.run()
