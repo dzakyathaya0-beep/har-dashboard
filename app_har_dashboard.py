@@ -28,64 +28,94 @@ WARNA = {
 }
 IKON = {"LAYING": "🛌", "SITTING": "🪑", "STANDING": "🧍", "WALKING": "🚶",
         "WALKING_UPSTAIRS": "🔼", "WALKING_DOWNSTAIRS": "🔽"}
-PRIMER = "#4F46E5"
+# ---------------------------------------------------------------- TEMA WARNA
+# Ganti satu baris ini untuk mengubah seluruh warna aplikasi:
+# "Mint", "Langit", "Krem", "Lavender", atau "Gelap"
+TEMA_AKTIF = "Mint"
+
+TEMA = {
+    "Mint": dict(
+        bg="#ECFDF5", sb1="#D1FAE5", sb2="#A7F3D0", garis="#A7F3D0", kartu="#FFFFFF",
+        teks="#1E293B", judul="#064E3B", redup="#4B6358", primer="#059669", aksen="#34D399",
+        skala="Greens", h1="#059669", h2="#0D9488", h3="#0EA5E9", plotly="plotly_white"),
+    "Langit": dict(
+        bg="#F0F9FF", sb1="#E0F2FE", sb2="#BAE6FD", garis="#BAE6FD", kartu="#FFFFFF",
+        teks="#1E293B", judul="#0C4A6E", redup="#475569", primer="#2563EB", aksen="#60A5FA",
+        skala="Blues", h1="#2563EB", h2="#4F46E5", h3="#7C3AED", plotly="plotly_white"),
+    "Krem": dict(
+        bg="#FFFBEB", sb1="#FEF3C7", sb2="#FDE68A", garis="#FDE68A", kartu="#FFFFFF",
+        teks="#292524", judul="#78350F", redup="#78716C", primer="#D97706", aksen="#FBBF24",
+        skala="Oranges", h1="#F59E0B", h2="#EA580C", h3="#DB2777", plotly="plotly_white"),
+    "Lavender": dict(
+        bg="#F6F8FC", sb1="#EEF2FF", sb2="#E0E7FF", garis="#DDE3F5", kartu="#FFFFFF",
+        teks="#1E293B", judul="#1E1B4B", redup="#64748B", primer="#4F46E5", aksen="#A78BFA",
+        skala="Purples", h1="#4F46E5", h2="#7C3AED", h3="#EC4899", plotly="plotly_white"),
+    "Gelap": dict(  # butuh .streamlit/config.toml dengan base = "dark" (lihat catatan)
+        bg="#0F172A", sb1="#1E293B", sb2="#172033", garis="#334155", kartu="#1E293B",
+        teks="#E2E8F0", judul="#F8FAFC", redup="#94A3B8", primer="#818CF8", aksen="#A78BFA",
+        skala="Purples", h1="#4F46E5", h2="#7C3AED", h3="#EC4899", plotly="plotly_dark"),
+}[TEMA_AKTIF]
+PRIMER = TEMA["primer"]
 
 # ---------------------------------------------------------------- STYLE
-st.markdown("""
+CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 html, body, [class*="css"], .stMarkdown, button, input {font-family: 'Inter', sans-serif !important;}
-.stApp {background: #F6F8FC;}
+.stApp {background: __BG__; color: __TEKS__;}
 .block-container {padding-top: 2rem; padding-bottom: 3rem; max-width: 1200px;}
 footer, #MainMenu {visibility: hidden;}
+[data-testid="stHeader"] {background: transparent;}
 
-[data-testid="stSidebar"] {background: linear-gradient(180deg, #EEF2FF 0%, #E0E7FF 100%);
-    border-right: 1px solid #DDE3F5;}
-[data-testid="stSidebarNav"] a {border-radius: 10px; margin: 2px 0; padding: 6px 10px;}
-[data-testid="stSidebarNav"] a[aria-current="page"] {background: #fff;
-    box-shadow: 0 2px 8px rgba(79,70,229,.15); font-weight: 600;}
+[data-testid="stSidebar"] {background: linear-gradient(180deg, __SB1__ 0%, __SB2__ 100%);
+    border-right: 1px solid __GARIS__;}
+[data-testid="stSidebar"] * {color: __TEKS__;}
+[data-testid="stSidebar"] h3 {color: __JUDUL__;}
 
-.hero {background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 55%, #EC4899 100%);
-    border-radius: 24px; padding: 38px 40px; color: #fff; margin-bottom: 26px;
-    box-shadow: 0 12px 32px rgba(79,70,229,.28); position: relative; overflow: hidden;}
+.hero {background: linear-gradient(135deg, __H1__ 0%, __H2__ 55%, __H3__ 100%);
+    border-radius: 24px; padding: 38px 40px; margin-bottom: 26px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.18); position: relative; overflow: hidden;}
 .hero::after {content:""; position:absolute; right:-60px; top:-60px; width:240px; height:240px;
     background: rgba(255,255,255,.12); border-radius: 50%;}
-.hero h1 {margin:0; font-size: 2.1rem; font-weight: 800; color:#fff; line-height:1.2;}
-.hero p {margin:10px 0 0 0; font-size: 1.02rem; opacity:.92; max-width: 720px;}
-.badge {display:inline-block; background: rgba(255,255,255,.2); padding: 4px 12px;
+.hero h1 {margin:0; font-size: 2.1rem; font-weight: 800; color:#fff !important; line-height:1.2;}
+.hero p {margin:10px 0 0 0; font-size: 1.02rem; color:#fff !important; opacity:.92; max-width: 720px;}
+.badge {display:inline-block; background: rgba(255,255,255,.22); color:#fff !important; padding: 4px 12px;
     border-radius: 999px; font-size:.78rem; font-weight:600; margin-bottom:12px;}
 
 .phead {margin-bottom: 18px;}
-.phead h1 {font-size: 1.9rem; font-weight: 800; margin:0; color:#1E1B4B;}
-.phead p {color:#64748B; margin:4px 0 0 0;}
+.phead h1 {font-size: 1.9rem; font-weight: 800; margin:0; color:__JUDUL__;}
+.phead p {color:__REDUP__; margin:4px 0 0 0;}
 
-.kartu {background:#fff; padding:22px; border-radius:18px; border:1px solid #E8ECF4;
-    box-shadow:0 2px 10px rgba(15,23,42,.05); height:100%; transition:.2s;}
-.kartu:hover {transform: translateY(-3px); box-shadow:0 10px 24px rgba(79,70,229,.12);}
+.kartu {background:__KARTU__; padding:22px; border-radius:18px; border:1px solid __GARIS__;
+    box-shadow:0 2px 10px rgba(15,23,42,.06); height:100%; transition:.2s;}
+.kartu:hover {transform: translateY(-3px); box-shadow:0 10px 24px rgba(0,0,0,.12);}
 .kartu .ikon {font-size:1.7rem; margin-bottom:8px;}
-.kartu h4 {margin:0 0 6px 0; font-size:1.02rem; color:#1E1B4B;}
-.kartu p {margin:0; color:#64748B; font-size:.9rem;}
-.seksi {font-size:1.2rem; font-weight:700; color:#1E1B4B; margin: 26px 0 12px 0;}
-.anggota {display:flex; align-items:center; gap:12px; background:#fff; padding:14px 18px;
-    border-radius:14px; border:1px solid #E8ECF4; margin-bottom:10px;}
-.avatar {width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,#4F46E5,#EC4899);
+.kartu h4 {margin:0 0 6px 0; font-size:1.02rem; color:__JUDUL__;}
+.kartu p {margin:0; color:__REDUP__; font-size:.9rem;}
+.seksi {font-size:1.2rem; font-weight:700; color:__JUDUL__; margin: 26px 0 12px 0;}
+.anggota {display:flex; align-items:center; gap:12px; background:__KARTU__; padding:14px 18px;
+    border-radius:14px; border:1px solid __GARIS__; margin-bottom:10px;}
+.avatar {width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,__H1__,__H3__);
     color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700;}
-.anggota b {color:#1E1B4B;} .anggota span {color:#64748B; font-size:.85rem;}
+.anggota b {color:__JUDUL__;} .anggota span {color:__REDUP__; font-size:.85rem;}
 
-[data-testid="stMetric"] {background:#fff; padding:16px 20px; border-radius:16px;
-    border:1px solid #E8ECF4; box-shadow:0 2px 10px rgba(15,23,42,.05);}
-[data-testid="stMetricLabel"] {color:#64748B; font-weight:500;}
-[data-testid="stMetricValue"] {color:#4F46E5; font-weight:800;}
+[data-testid="stMetric"] {background:__KARTU__; padding:16px 20px; border-radius:16px;
+    border:1px solid __GARIS__; box-shadow:0 2px 10px rgba(15,23,42,.06);}
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] * {color:__REDUP__; font-weight:500;}
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] * {color:__PRIMER__; font-weight:800;}
 
 .stTabs [data-baseweb="tab-list"] {gap:6px;}
-.stTabs [data-baseweb="tab"] {background:#fff; border-radius:10px 10px 0 0; padding:8px 18px;}
-.stTabs [aria-selected="true"] {color:#4F46E5; font-weight:700;}
+.stTabs [data-baseweb="tab"] {background:__KARTU__; border-radius:10px 10px 0 0; padding:8px 18px;}
+.stTabs [aria-selected="true"] {color:__PRIMER__; font-weight:700;}
 .stButton>button, .stDownloadButton>button, [data-testid="stFormSubmitButton"]>button {
     border-radius: 12px; font-weight: 600; padding: 8px 22px;}
-[data-testid="stDataFrame"] {border-radius: 14px; overflow: hidden; border:1px solid #E8ECF4;}
-[data-testid="stForm"] {background:#fff; border-radius:18px; border:1px solid #E8ECF4; padding:20px;}
+[data-testid="stDataFrame"] {border-radius: 14px; overflow: hidden; border:1px solid __GARIS__;}
+[data-testid="stForm"] {background:__KARTU__; border-radius:18px; border:1px solid __GARIS__; padding:20px;}
 </style>
-""", unsafe_allow_html=True)
+"""
+for _k, _v in TEMA.items():
+    CSS = CSS.replace(f"__{_k.upper()}__", str(_v))
+st.markdown(CSS, unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------- HELPER UI
@@ -107,7 +137,7 @@ def kartu(ikon, judul, isi):
 
 
 def tema(fig, h=380):
-    fig.update_layout(template="plotly_white", height=h, margin=dict(l=10, r=10, t=40, b=10),
+    fig.update_layout(template=TEMA["plotly"], height=h, margin=dict(l=10, r=10, t=40, b=10),
                       font=dict(family="Inter"), paper_bgcolor="rgba(0,0,0,0)",
                       plot_bgcolor="rgba(0,0,0,0)", legend=dict(orientation="h", y=1.12, x=0))
     return fig
@@ -294,7 +324,7 @@ def eda():
         top.columns = ["Fitur", "Skor F (ANOVA)"]
         st.caption("Semakin tinggi skor F, semakin berbeda nilai fitur tersebut antar aktivitas.")
         tampil(px.bar(top, x="Skor F (ANOVA)", y="Fitur", orientation="h",
-                      color="Skor F (ANOVA)", color_continuous_scale="Purples"), 520)
+                      color="Skor F (ANOVA)", color_continuous_scale=TEMA["skala"]), 520)
         seksi("Korelasi antar 10 fitur teratas")
         kor = X[top["Fitur"].tail(10)].corr().round(2)
         tampil(px.imshow(kor, text_auto=True, color_continuous_scale="RdBu_r", zmin=-1, zmax=1), 520)
@@ -374,7 +404,7 @@ def modelling():
         "Model": ["RF Baseline", f"RF + PCA ({m['n_pca']})", "RF + GridSearchCV"],
         "Akurasi": [m["acc_base"] * 100, m["acc_pca"] * 100, m["acc_best"] * 100]}).round(2)
     fig = px.bar(hasil, x="Model", y="Akurasi", text="Akurasi", color="Model",
-                 color_discrete_sequence=["#94A3B8", "#A78BFA", PRIMER])
+                 color_discrete_sequence=["#94A3B8", TEMA["aksen"], PRIMER])
     fig.update_traces(texttemplate="%{text:.2f}%", textposition="outside")
     fig.update_layout(showlegend=False, yaxis_range=[0, 105])
     tampil(fig, 340)
@@ -392,14 +422,14 @@ def modelling():
         st.dataframe(m["laporan"], width="stretch")
     with t2:
         fig = px.imshow(m["cm"], text_auto=True, x=le.classes_, y=le.classes_,
-                        color_continuous_scale="Purples",
+                        color_continuous_scale=TEMA["skala"],
                         labels=dict(x="Prediksi", y="Aktual", color="Jumlah"))
         tampil(fig, 480)
     with t3:
         imp = m["imp"].head(10).sort_values().reset_index()
         imp.columns = ["Fitur", "Importance"]
         tampil(px.bar(imp, x="Importance", y="Fitur", orientation="h",
-                      color="Importance", color_continuous_scale="Purples"), 460)
+                      color="Importance", color_continuous_scale=TEMA["skala"]), 460)
 
 
 def tampilkan_hasil(proba, classes, aktual=None):
@@ -500,23 +530,22 @@ def kesimpulan():
 
 
 # ---------------------------------------------------------------- NAVIGASI
-pg = st.navigation({
-    "Pengantar": [
-        st.Page(beranda, title="Beranda", icon=":material/home:", default=True),
-        st.Page(tentang_dataset, title="Tentang Dataset", icon=":material/database:"),
-        st.Page(eda, title="Eksplorasi Data (EDA)", icon=":material/bar_chart:"),
-    ],
-    "Pengolahan & Model": [
-        st.Page(preprocessing, title="Preprocessing", icon=":material/tune:"),
-        st.Page(pca_page, title="Reduksi Dimensi (PCA)", icon=":material/workspaces:"),
-        st.Page(modelling, title="Modelling & Evaluasi", icon=":material/model_training:"),
-    ],
-    "Penerapan": [
-        st.Page(prediksi_satu, title="Prediksi Satu Sampel", icon=":material/person_search:"),
-        st.Page(prediksi_massal, title="Prediksi Massal (CSV)", icon=":material/upload_file:"),
-        st.Page(kesimpulan, title="Kesimpulan & Saran", icon=":material/check_circle:"),
-    ],
-})
+# Menu dibuat dengan st.sidebar.radio (bukan st.navigation) agar tidak bergantung pada versi Streamlit.
+HALAMAN = {
+    "🏠 Beranda": beranda,
+    "🗂️ Tentang Dataset": tentang_dataset,
+    "📊 Eksplorasi Data (EDA)": eda,
+    "⚙️ Preprocessing": preprocessing,
+    "🔵 Reduksi Dimensi (PCA)": pca_page,
+    "🤖 Modelling & Evaluasi": modelling,
+    "🔮 Prediksi Satu Sampel": prediksi_satu,
+    "📁 Prediksi Massal (CSV)": prediksi_massal,
+    "✅ Kesimpulan & Saran": kesimpulan,
+}
+
+st.sidebar.markdown("### 🏃 HAR Dashboard")
+pilihan = st.sidebar.radio("Menu", list(HALAMAN), label_visibility="collapsed")
 st.sidebar.divider()
 st.sidebar.caption("Tugas Machine Learning - Kelompok [Nomor]\n\nTeknik Informatika, [Nama Universitas]")
-pg.run()
+
+HALAMAN[pilihan]()
