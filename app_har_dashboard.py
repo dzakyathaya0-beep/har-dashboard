@@ -216,9 +216,9 @@ def beranda():
 
     seksi("👥 Anggota Kelompok")
     c = st.columns(3)
-    for col, (n, nim) in zip(c, [("Nama Anggota 1", "NIM 1"),
-                                 ("Nama Anggota 2", "NIM 2"),
-                                 ("Nama Anggota 3", "NIM 3")]):
+    for col, (n, nim) in zip(c, [("Dzaky Athaya Shaputra", "241011402358"),
+                                 ("M Dafa Marsya Robby", "241011400527"),
+                                 ("Alvien Dwiki Nafriza", "241011400538")]):
         col.markdown(f'<div class="anggota"><div class="avatar">{n[0]}</div>'
                      f'<div><b>{n}</b><br><span>{nim}</span></div></div>', unsafe_allow_html=True)
 
