@@ -546,6 +546,6 @@ HALAMAN = {
 st.sidebar.markdown("### 🏃 HAR Dashboard")
 pilihan = st.sidebar.radio("Menu", list(HALAMAN), label_visibility="collapsed")
 st.sidebar.divider()
-st.sidebar.caption("Tugas Machine Learning - Kelompok [Nomor]\n\nTeknik Informatika, [Nama Universitas]")
+st.sidebar.caption("Tugas Machine Learning - Kelompok [10]\n\nTeknik Informatika, [Universitas Pamulang]")
 
 HALAMAN[pilihan]()
